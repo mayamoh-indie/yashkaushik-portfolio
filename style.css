@@ -753,6 +753,8 @@ button:focus-visible {
   line-height: 1.65;
 }
 
+.principle p + p { margin-top: 12px; }
+
 /* ── FOOTER ── */
 footer {
   text-align: center;
@@ -862,7 +864,7 @@ footer {
   }
 }
 
-/* ── NAV FIT (7 items need a little more room) ── */
+/* ── NAV FIT (8 items need a little more room) ── */
 @media (max-width: 1080px) and (min-width: 769px) {
   nav { padding: 22px 28px; }
   .nav-right { gap: 22px; }

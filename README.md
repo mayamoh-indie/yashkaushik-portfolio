@@ -1,6 +1,6 @@
 # Yash Kaushik portfolio
 
-The portfolio at [yashkaushik.dev](https://yashkaushik.dev/) is a seven-page static HTML and CSS site hosted on GitHub Pages. There is no build step.
+The portfolio at [yashkaushik.dev](https://yashkaushik.dev/) is an eight-page static HTML and CSS site hosted on GitHub Pages. There is no build step.
 
 ## Preview and verify locally
 
@@ -33,4 +33,4 @@ The asset generator uses Georgia and Calibri on Windows and Liberation Serif and
 
 ## Add a public project
 
-Add a separate public-project section to `projects.html` when there is a completed write-up. Reuse the existing case-study layout with a stable anchor, a result, the problem, the contribution and technical approach, the validation or deployment status, and the technology stack. Include verified public links when available. Review claims and disclosure before publishing.
+Add a separate public-project section to `projects.html` when there is a completed write-up. Reuse the existing case-study layout with a stable anchor, a result, the problem, the contribution and technical approach, the validation or deployment status, and the technology stack. Include verified public links when available. Review claims and disclosure before publishing. Keep `hiring.html` as a short role-to-evidence index, with links to the relevant case studies and clear labels for sandbox observations and synthetic tests.
