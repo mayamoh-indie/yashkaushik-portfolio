@@ -28,6 +28,7 @@ PAGES: Tuple[str, ...] = (
     "about.html",
     "experience.html",
     "projects.html",
+    "hiring.html",
     "skills.html",
     "certifications.html",
     "contact.html",
@@ -50,7 +51,8 @@ REQUIRED_META: Tuple[str, ...] = (
 )
 
 NAV_ITEMS: Tuple[str, ...] = (
-    "Home", "About", "Experience", "Projects", "Skills", "Certifications", "Contact",
+    "Home", "About", "Experience", "Projects", "Hiring teams", "Skills",
+    "Certifications", "Contact",
 )
 
 EXPECTED_FILES: Tuple[str, ...] = PAGES + (
