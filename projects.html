@@ -44,7 +44,6 @@
         <li><a href="about.html">About</a></li>
         <li><a href="experience.html">Experience</a></li>
         <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
-        <li><a href="hiring.html">Hiring teams</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="certifications.html">Certifications</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -66,7 +65,24 @@
         </div>
         <p class="project-outcome">After restoring the listener and correcting a signing-secret mismatch, one sandbox decline produced <strong>two signed deliveries, two outbox dispatches, and two persisted reports</strong>.</p>
         <p class="project-problem">I built a FastAPI receiver that commits each event, delivery audit and outbox row in PostgreSQL before acknowledgement. An n8n workflow triggers deterministic investigation and records the result. I used SSH, access logs and SQL to isolate the forwarding failure and verified recovery against the same receiver image.</p>
-        <p class="project-problem">I also tested duplicate replay, downstream outage recovery and a USD 5 order mismatch. The Issuing, Billing and migration examples use synthetic fixtures. They cover reconciliation and launch checks that can run without provider credentials.</p>
+        <p class="project-problem"><strong>Coverage.</strong> The lab exercises signed webhook ingestion, duplicate delivery, outbox dispatch and recovery, deterministic incident reports, and payment/order mismatch checks. ACSS, Issuing, Billing, and migration paths have deterministic or synthetic coverage; provider-backed lifecycle validation remains pending for those paths.</p>
+        <figure class="payment-flow-figure" aria-labelledby="payment-flow-heading">
+          <figcaption>
+            <h3 id="payment-flow-heading">How a payment event reaches an incident report</h3>
+            <p>The normal path follows the arrows. On a narrow screen, the same steps stack vertically.</p>
+          </figcaption>
+          <ol class="payment-flow" aria-label="Payment event processing steps">
+            <li><span class="flow-step-title">Stripe test mode</span><span class="flow-step-detail">Sandbox event and CLI delivery</span></li>
+            <li><span class="flow-step-title">Signed webhook</span><span class="flow-step-detail">FastAPI checks signature and timestamp</span></li>
+            <li><span class="flow-step-title">PostgreSQL</span><span class="flow-step-detail">Event, delivery, and outbox commit together</span></li>
+            <li><span class="flow-step-title">Outbox worker</span><span class="flow-step-detail">Authenticated dispatch with bounded retries</span></li>
+            <li><span class="flow-step-title">n8n and API</span><span class="flow-step-detail">Investigation result is persisted</span></li>
+          </ol>
+          <div class="payment-flow-notes" aria-label="Failure and duplicate handling">
+            <p><strong>Duplicate event:</strong> the delivery is audited without creating duplicate outbox work.</p>
+            <p><strong>Failure:</strong> invalid signatures are rejected; database errors request provider retry; exhausted dispatches remain visible for operator review.</p>
+          </div>
+        </figure>
         <p class="project-outcome"><a href="https://github.com/mayamoh-indie/stripe-payment-reliability-agent">Read the incident evidence and run the lab on GitHub</a></p>
         <div class="project-stack">
           <span class="project-stack-label">Stack</span>
