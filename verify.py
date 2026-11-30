@@ -28,7 +28,6 @@ PAGES: Tuple[str, ...] = (
     "about.html",
     "experience.html",
     "projects.html",
-    "hiring.html",
     "skills.html",
     "certifications.html",
     "contact.html",
@@ -51,8 +50,7 @@ REQUIRED_META: Tuple[str, ...] = (
 )
 
 NAV_ITEMS: Tuple[str, ...] = (
-    "Home", "About", "Experience", "Projects", "Hiring teams", "Skills",
-    "Certifications", "Contact",
+    "Home", "About", "Experience", "Projects", "Skills", "Certifications", "Contact",
 )
 
 EXPECTED_FILES: Tuple[str, ...] = PAGES + (
@@ -247,6 +245,14 @@ def check_pages() -> None:
               and parser.meta["description"] == parser.meta.get("og:description"))
         check(f"{page}: shared social card", parser.meta.get("og:image") == SITE_URL + "og.png"
               and bool(parser.meta.get("og:image:alt")))
+
+        if page == "projects.html":
+            steps = re.findall(r'<li><span class="flow-step-title">', live)
+            check("projects: payment flow has five steps", len(steps) == 5,
+                  "found {0}".format(len(steps)))
+            check("projects: flow explains failure handling",
+                  "Duplicate event:" in live and "database errors request provider retry" in live
+                  and "exhausted dispatches remain visible for operator review" in live)
 
     for page, parser in parsed.items():
         for href in parser.links:
